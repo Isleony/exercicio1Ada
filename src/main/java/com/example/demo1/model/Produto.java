@@ -1,22 +1,23 @@
 package com.example.demo1.model;
 
-import lombok.AllArgsConstructor;
+import jakarta.persistence.Entity; // <-- ESTE IMPORT É ESSENCIAL
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
-// @Data: Gera automaticamente getters, setters, toString(), equals() e hashCode()
+@Entity // <-- ESSENCIAL: Diz ao Hibernate para criar a tabela
 @Data
-// @NoArgsConstructor: Gera um construtor sem argumentos (necessário para o Jackson/JSON)
 @NoArgsConstructor
-// @AllArgsConstructor: Gera um construtor com todos os argumentos
 @AllArgsConstructor
 public class Produto {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
     private Double preco;
-
-
-    public Produto(String notebook, double v) {
-    }
 }

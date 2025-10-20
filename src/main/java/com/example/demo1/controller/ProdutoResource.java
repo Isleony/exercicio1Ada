@@ -2,13 +2,14 @@ package com.example.demo1.controller;
 
 import com.example.demo1.model.Produto;
 import com.example.demo1.service.ProdutoService;
+import org.springframework.data.domain.Page; // NOVO: Tipo de retorno paginado
+import org.springframework.data.domain.Pageable; // NOVO: Objeto de paginação
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import java.util.List;
 
-@RestController // ESSENCIAL: Diz ao Spring que é um controlador REST
-@RequestMapping("/produtos") // ESSENCIAL: Mapeia o caminho base
+@RestController
+@RequestMapping("/produtos")
 public class ProdutoResource {
 
     private final ProdutoService produtoService;
@@ -17,8 +18,10 @@ public class ProdutoResource {
         this.produtoService = produtoService;
     }
 
-    @GetMapping // ESSENCIAL: Mapeia requisições GET para este método
-    public List<Produto> listarProdutos() {
-        return produtoService.listarProdutos();
+    // Método Paginado
+    @GetMapping
+    // O Spring Boot resolve Pageable automaticamente a partir dos parâmetros da URL
+    public Page<Produto> listarProdutos(Pageable pageable) {
+        return produtoService.listarProdutosPaginado(pageable);
     }
 }
